@@ -1,0 +1,5471 @@
+{
+ "format": "statlab-balance",
+ "version": 1,
+ "note": "ตัวเลขทั้งหมดของ Stat Lab · สูตรอยู่ในเอกสารสเปก · ห้ามพิมพ์ตัวเลขซ้ำในโค้ดเกม ให้อ่านจากไฟล์นี้",
+ "constants": {
+  "freePerLv": 4,
+  "statMax": 99,
+  "statLv": 2,
+  "sc1": 50,
+  "sc2": 80,
+  "hpBase": 50,
+  "hpPer": 3,
+  "hpVit": 7,
+  "hpLv": 5,
+  "mpBase": 20,
+  "mpPer": 2,
+  "mpInt": 3,
+  "stmBase": 50,
+  "stmPer": 3,
+  "stmAgi": 2,
+  "mpLv": 2,
+  "stmLv": 2,
+  "runBase": 14,
+  "runLv": 0.3,
+  "patkStr": 2,
+  "patkDex": 0.5,
+  "matkTec": 2,
+  "matkMp": 0.5,
+  "pdefVit": 1.5,
+  "mdefVit": 0.5,
+  "mdefMp": 0.5,
+  "critBase": 1,
+  "critDex": 0.2,
+  "critLuc": 0.2,
+  "cdmgBase": 150,
+  "evaAgi": 0.3,
+  "accDex": 0.3,
+  "aspdAgi": 1,
+  "cspdTec": 0.5,
+  "mspdAgi": 0.3,
+  "ccVit": 0.3,
+  "dropLuc": 0.5,
+  "capCrit": 75,
+  "capCdmg": 300,
+  "capEva": 60,
+  "capAspd": 150,
+  "capCspd": 100,
+  "capMspd": 150,
+  "capCdr": 40,
+  "capRes": 60,
+  "capPen": 50,
+  "capBlk": 50,
+  "hitBase": 95,
+  "hitMin": 40,
+  "monHp": 90,
+  "monHpLv": 12,
+  "monAtk": 20,
+  "monAtkLv": 2.7,
+  "monDef": 8,
+  "monDefLv": 1,
+  "monMdef": 5,
+  "elGood": 1.25,
+  "elBad": 0.8,
+  "expA": 22,
+  "expB": 2.22,
+  "expC": 10,
+  "expD": 1.1,
+  "goldE": 5,
+  "goldF": 1.5,
+  "slimeHp": 1.1,
+  "slimeAtk": 0.85,
+  "slimeDef": 0.7,
+  "slimeMdef": 1.3,
+  "goblinHp": 0.85,
+  "goblinAtk": 1.15,
+  "goblinDef": 0.9,
+  "goblinMdef": 0.8,
+  "skM1": 0,
+  "skM2": 5,
+  "skM3": 5,
+  "skM4": 20,
+  "skM5": 30,
+  "skM6": 30,
+  "skX1": 1.4,
+  "skX2": 1.7,
+  "skX3": 2,
+  "skX4": 2.6,
+  "skX5": 3.2,
+  "skX6": 3.8,
+  "skMp1": 6,
+  "skMp2": 9,
+  "skMp3": 12,
+  "skMp4": 18,
+  "skMp5": 25,
+  "skMp6": 30,
+  "skCd1": 3,
+  "skCd2": 4,
+  "skCd3": 5,
+  "skCd4": 7,
+  "skCd5": 10,
+  "skCd6": 12,
+  "skRare": 1.2,
+  "skGcd": 1,
+  "castPhys": 0.3,
+  "mastWin": 1,
+  "monMdefLv": 2,
+  "baseAps": 1,
+  "monAps": 1,
+  "blkRed": 50,
+  "castBase": 2,
+  "cdBase": 10,
+  "stunBase": 2,
+  "potN": 5,
+  "potCd": 1,
+  "skillMp": 12,
+  "skillMult": 2,
+  "skillCd": 4,
+  "mpRegen": 1.5,
+  "stmRegen": 10,
+  "rollCd": 2,
+  "stmRoll": 30,
+  "rollLv": 0.5,
+  "rollTime": 0.3,
+  "pvpLo": 0.8,
+  "pvpHi": 0.25,
+  "pvpSkill": 0.5,
+  "pvpCap": 20,
+  "atkWind": 0.15,
+  "atkRec": 0.15,
+  "skWindMul": 0.1,
+  "skRec": 0.5,
+  "monWind": 0.35,
+  "potTime": 0.8,
+  "guardTime": 0.6,
+  "guardCd": 0.4,
+  "guardRed": 70,
+  "guardStm": 15,
+  "gbMul": 3,
+  "parryWin": 0.15,
+  "parryStun": 0.6,
+  "gbStun": 1,
+  "ccImm": 2,
+  "upMax": 10,
+  "upLo": 4,
+  "upHi": 6,
+  "upSafe": 3,
+  "upStep": 10,
+  "upMinR": 30,
+  "upDrop": 6,
+  "upGold": 5,
+  "lvMin1": 0.5,
+  "lvMin99": 80,
+  "lvTravel": 10,
+  "lvTol": 25,
+  "potHp": 50,
+  "potMp": 30
+ },
+ "constantInfo": [
+  {
+   "group": "ตัวละคร",
+   "keys": [
+    {
+     "key": "freePerLv",
+     "label": "แต้มอิสระต่อเลเวล",
+     "default": 4
+    },
+    {
+     "key": "statMax",
+     "label": "ค่าหลักสูงสุดต่อตัว",
+     "default": 99
+    },
+    {
+     "key": "statLv",
+     "label": "กันทุ่มค่าเดียว: อัปค่าเดียวได้ไม่เกิน แต้มต่อเลเวล",
+     "default": 2
+    },
+    {
+     "key": "sc1",
+     "label": "ค่าหลักตั้งแต่เท่านี้ ใช้ 2 แต้มต่อ +1",
+     "default": 50
+    },
+    {
+     "key": "sc2",
+     "label": "ค่าหลักตั้งแต่เท่านี้ ใช้ 3 แต้มต่อ +1",
+     "default": 80
+    },
+    {
+     "key": "hpBase",
+     "label": "Max HP ฐาน",
+     "default": 50
+    },
+    {
+     "key": "hpPer",
+     "label": "Max HP ต่อค่า HP ของเผ่า",
+     "default": 3
+    },
+    {
+     "key": "hpVit",
+     "label": "Max HP ต่อ VIT",
+     "default": 7
+    },
+    {
+     "key": "hpLv",
+     "label": "Max HP ต่อเลเวล",
+     "default": 5
+    },
+    {
+     "key": "mpBase",
+     "label": "Max MP ฐาน",
+     "default": 20
+    },
+    {
+     "key": "mpPer",
+     "label": "Max MP ต่อค่า MP ของเผ่า",
+     "default": 2
+    },
+    {
+     "key": "mpInt",
+     "label": "Max MP ต่อ INT",
+     "default": 3
+    },
+    {
+     "key": "stmBase",
+     "label": "Max STM ฐาน",
+     "default": 50
+    },
+    {
+     "key": "stmPer",
+     "label": "Max STM ต่อค่า STM ของเผ่า",
+     "default": 3
+    },
+    {
+     "key": "stmAgi",
+     "label": "Max STM ต่อ AGI",
+     "default": 2
+    },
+    {
+     "key": "mpLv",
+     "label": "Max MP ต่อเลเวล",
+     "default": 2
+    },
+    {
+     "key": "stmLv",
+     "label": "Max STM ต่อเลเวล",
+     "default": 2
+    },
+    {
+     "key": "runBase",
+     "label": "วิ่งใช้ STM ต่อวิ (Lv 1)",
+     "default": 14
+    },
+    {
+     "key": "runLv",
+     "label": "วิ่งใช้ STM ต่อวิ เพิ่มต่อเลเวล",
+     "default": 0.3
+    }
+   ]
+  },
+  {
+   "group": "ตัวคูณ",
+   "keys": [
+    {
+     "key": "patkStr",
+     "label": "P.ATK ต่อ STR",
+     "default": 2
+    },
+    {
+     "key": "patkDex",
+     "label": "P.ATK ต่อ DEX",
+     "default": 0.5
+    },
+    {
+     "key": "matkTec",
+     "label": "M.ATK ต่อ INT",
+     "default": 2
+    },
+    {
+     "key": "matkMp",
+     "label": "M.ATK ต่อค่า MP ของเผ่า",
+     "default": 0.5
+    },
+    {
+     "key": "pdefVit",
+     "label": "P.DEF ต่อ VIT",
+     "default": 1.5
+    },
+    {
+     "key": "mdefVit",
+     "label": "M.DEF ต่อ VIT",
+     "default": 0.5
+    },
+    {
+     "key": "mdefMp",
+     "label": "M.DEF ต่อค่า MP ของเผ่า",
+     "default": 0.5
+    },
+    {
+     "key": "critBase",
+     "label": "CRIT ฐาน %",
+     "default": 1
+    },
+    {
+     "key": "critDex",
+     "label": "CRIT ต่อ DEX %",
+     "default": 0.2
+    },
+    {
+     "key": "critLuc",
+     "label": "CRIT ต่อ LUC %",
+     "default": 0.2
+    },
+    {
+     "key": "cdmgBase",
+     "label": "CDMG ฐาน %",
+     "default": 150
+    },
+    {
+     "key": "evaAgi",
+     "label": "EVA ต่อ AGI %",
+     "default": 0.3
+    },
+    {
+     "key": "accDex",
+     "label": "ACC ต่อ DEX %",
+     "default": 0.3
+    },
+    {
+     "key": "aspdAgi",
+     "label": "ASPD ต่อ AGI %",
+     "default": 1
+    },
+    {
+     "key": "cspdTec",
+     "label": "CSPD ต่อ INT %",
+     "default": 0.5
+    },
+    {
+     "key": "mspdAgi",
+     "label": "MSPD ต่อ AGI %",
+     "default": 0.3
+    },
+    {
+     "key": "ccVit",
+     "label": "CC RES ต่อ VIT %",
+     "default": 0.3
+    },
+    {
+     "key": "dropLuc",
+     "label": "ดรอปต่อ LUC %",
+     "default": 0.5
+    }
+   ]
+  },
+  {
+   "group": "เพดาน",
+   "keys": [
+    {
+     "key": "capCrit",
+     "label": "CRIT %",
+     "default": 75
+    },
+    {
+     "key": "capCdmg",
+     "label": "CDMG %",
+     "default": 300
+    },
+    {
+     "key": "capEva",
+     "label": "EVA %",
+     "default": 60
+    },
+    {
+     "key": "capAspd",
+     "label": "ASPD %",
+     "default": 150
+    },
+    {
+     "key": "capCspd",
+     "label": "CSPD %",
+     "default": 100
+    },
+    {
+     "key": "capMspd",
+     "label": "MSPD % (รวมฐาน 100)",
+     "default": 150
+    },
+    {
+     "key": "capCdr",
+     "label": "CDR %",
+     "default": 40
+    },
+    {
+     "key": "capRes",
+     "label": "CC RES / ธาตุ RES %",
+     "default": 60
+    },
+    {
+     "key": "capPen",
+     "label": "PEN %",
+     "default": 50
+    },
+    {
+     "key": "capBlk",
+     "label": "BLK %",
+     "default": 50
+    },
+    {
+     "key": "hitBase",
+     "label": "โอกาสโดนฐาน %",
+     "default": 95
+    },
+    {
+     "key": "hitMin",
+     "label": "โอกาสโดนต่ำสุด %",
+     "default": 40
+    }
+   ]
+  },
+  {
+   "group": "มอนสเตอร์ตามเลเวล",
+   "keys": [
+    {
+     "key": "monHp",
+     "label": "HP เริ่ม",
+     "default": 90
+    },
+    {
+     "key": "monHpLv",
+     "label": "HP ต่อเลเวล",
+     "default": 12
+    },
+    {
+     "key": "monAtk",
+     "label": "ATK เริ่ม",
+     "default": 20
+    },
+    {
+     "key": "monAtkLv",
+     "label": "ATK ต่อเลเวล",
+     "default": 2.7
+    },
+    {
+     "key": "monDef",
+     "label": "P.DEF เริ่ม",
+     "default": 8
+    },
+    {
+     "key": "monDefLv",
+     "label": "P.DEF ต่อเลเวล",
+     "default": 1
+    },
+    {
+     "key": "monMdef",
+     "label": "M.DEF เริ่ม",
+     "default": 5
+    }
+   ]
+  },
+  {
+   "group": "ธาตุ EXP Gold",
+   "keys": [
+    {
+     "key": "elGood",
+     "label": "ตีถูกทาง ×",
+     "default": 1.25
+    },
+    {
+     "key": "elBad",
+     "label": "ตีผิดทาง ×",
+     "default": 0.8
+    },
+    {
+     "key": "expA",
+     "label": "EXP a",
+     "default": 22
+    },
+    {
+     "key": "expB",
+     "label": "EXP b",
+     "default": 2.22
+    },
+    {
+     "key": "expC",
+     "label": "EXP ต่อมอน c",
+     "default": 10
+    },
+    {
+     "key": "expD",
+     "label": "EXP ต่อมอน d",
+     "default": 1.1
+    },
+    {
+     "key": "goldE",
+     "label": "Gold ฐาน e",
+     "default": 5
+    },
+    {
+     "key": "goldF",
+     "label": "Gold ต่อเลเวล f",
+     "default": 1.5
+    }
+   ]
+  },
+  {
+   "group": "ตัวคูณมอนสเตอร์ (ตัวอย่าง)",
+   "keys": [
+    {
+     "key": "slimeHp",
+     "label": "สไลม์ HP ×",
+     "default": 1.1
+    },
+    {
+     "key": "slimeAtk",
+     "label": "สไลม์ ATK ×",
+     "default": 0.85
+    },
+    {
+     "key": "slimeDef",
+     "label": "สไลม์ P.DEF ×",
+     "default": 0.7
+    },
+    {
+     "key": "slimeMdef",
+     "label": "สไลม์ M.DEF ×",
+     "default": 1.3
+    },
+    {
+     "key": "goblinHp",
+     "label": "ก็อบลิน HP ×",
+     "default": 0.85
+    },
+    {
+     "key": "goblinAtk",
+     "label": "ก็อบลิน ATK ×",
+     "default": 1.15
+    },
+    {
+     "key": "goblinDef",
+     "label": "ก็อบลิน P.DEF ×",
+     "default": 0.9
+    },
+    {
+     "key": "goblinMdef",
+     "label": "ก็อบลิน M.DEF ×",
+     "default": 0.8
+    }
+   ]
+  },
+  {
+   "group": "สกิลอาวุธ (ปลดล็อกด้วยความชำนาญ)",
+   "keys": [
+    {
+     "key": "skM1",
+     "label": "สกิล 1 ปลดล็อกที่ชำนาญ",
+     "default": 0
+    },
+    {
+     "key": "skM2",
+     "label": "สกิล 2 ปลดล็อกที่ชำนาญ",
+     "default": 5
+    },
+    {
+     "key": "skM3",
+     "label": "สกิล 3 ปลดล็อกที่ชำนาญ",
+     "default": 5
+    },
+    {
+     "key": "skM4",
+     "label": "สกิล 4 ปลดล็อกที่ชำนาญ",
+     "default": 20
+    },
+    {
+     "key": "skM5",
+     "label": "สกิล 5 ปลดล็อกที่ชำนาญ",
+     "default": 30
+    },
+    {
+     "key": "skM6",
+     "label": "สกิล 6 (อาวุธหายาก) ชำนาญ",
+     "default": 30
+    },
+    {
+     "key": "skX1",
+     "label": "สกิล 1 ตัวคูณดาเมจ",
+     "default": 1.4
+    },
+    {
+     "key": "skX2",
+     "label": "สกิล 2 ตัวคูณดาเมจ",
+     "default": 1.7
+    },
+    {
+     "key": "skX3",
+     "label": "สกิล 3 ตัวคูณดาเมจ",
+     "default": 2
+    },
+    {
+     "key": "skX4",
+     "label": "สกิล 4 ตัวคูณดาเมจ",
+     "default": 2.6
+    },
+    {
+     "key": "skX5",
+     "label": "สกิล 5 ตัวคูณดาเมจ",
+     "default": 3.2
+    },
+    {
+     "key": "skX6",
+     "label": "สกิล 6 ตัวคูณดาเมจ",
+     "default": 3.8
+    },
+    {
+     "key": "skMp1",
+     "label": "สกิล 1 ใช้ MP",
+     "default": 6
+    },
+    {
+     "key": "skMp2",
+     "label": "สกิล 2 ใช้ MP",
+     "default": 9
+    },
+    {
+     "key": "skMp3",
+     "label": "สกิล 3 ใช้ MP",
+     "default": 12
+    },
+    {
+     "key": "skMp4",
+     "label": "สกิล 4 ใช้ MP",
+     "default": 18
+    },
+    {
+     "key": "skMp5",
+     "label": "สกิล 5 ใช้ MP",
+     "default": 25
+    },
+    {
+     "key": "skMp6",
+     "label": "สกิล 6 ใช้ MP",
+     "default": 30
+    },
+    {
+     "key": "skCd1",
+     "label": "สกิล 1 คูลดาวน์ วิ",
+     "default": 3
+    },
+    {
+     "key": "skCd2",
+     "label": "สกิล 2 คูลดาวน์ วิ",
+     "default": 4
+    },
+    {
+     "key": "skCd3",
+     "label": "สกิล 3 คูลดาวน์ วิ",
+     "default": 5
+    },
+    {
+     "key": "skCd4",
+     "label": "สกิล 4 คูลดาวน์ วิ",
+     "default": 7
+    },
+    {
+     "key": "skCd5",
+     "label": "สกิล 5 คูลดาวน์ วิ",
+     "default": 10
+    },
+    {
+     "key": "skCd6",
+     "label": "สกิล 6 คูลดาวน์ วิ",
+     "default": 12
+    },
+    {
+     "key": "skRare",
+     "label": "สกิลติดธาตุ (อาวุธหายาก) ×",
+     "default": 1.2
+    },
+    {
+     "key": "skGcd",
+     "label": "ใช้สกิลแล้ว ล็อกสกิลอื่น วิ",
+     "default": 1
+    },
+    {
+     "key": "castPhys",
+     "label": "สกิลกายภาพ ง้างท่า วิ",
+     "default": 0.3
+    },
+    {
+     "key": "mastWin",
+     "label": "ชนะ 1 ครั้ง ได้ความชำนาญ",
+     "default": 1
+    }
+   ]
+  },
+  {
+   "group": "สมมติฐาน (ชีตยังไม่กำหนด)",
+   "keys": [
+    {
+     "key": "monMdefLv",
+     "label": "M.DEF มอนต่อเลเวล",
+     "default": 2
+    },
+    {
+     "key": "baseAps",
+     "label": "ตีพื้นฐาน ครั้ง/วิ",
+     "default": 1
+    },
+    {
+     "key": "monAps",
+     "label": "มอนตี ครั้ง/วิ",
+     "default": 1
+    },
+    {
+     "key": "blkRed",
+     "label": "บล็อกลดดาเมจ %",
+     "default": 50
+    },
+    {
+     "key": "castBase",
+     "label": "ร่ายสกิลตัวอย่าง วิ",
+     "default": 2
+    },
+    {
+     "key": "cdBase",
+     "label": "คูลดาวน์สกิลตัวอย่าง วิ",
+     "default": 10
+    },
+    {
+     "key": "stunBase",
+     "label": "สตันตัวอย่าง วิ",
+     "default": 2
+    },
+    {
+     "key": "potN",
+     "label": "ยาที่พกต่อการต่อสู้ (ชนิดละ)",
+     "default": 5
+    },
+    {
+     "key": "potCd",
+     "label": "คูลดาวน์ยา วิ",
+     "default": 1
+    },
+    {
+     "key": "skillMp",
+     "label": "สกิลใช้ MP",
+     "default": 12
+    },
+    {
+     "key": "skillMult",
+     "label": "ตัวคูณดาเมจสกิล",
+     "default": 2
+    },
+    {
+     "key": "skillCd",
+     "label": "คูลดาวน์สกิลในสนาม วิ",
+     "default": 4
+    },
+    {
+     "key": "mpRegen",
+     "label": "ฟื้น MP ต่อวิ",
+     "default": 1.5
+    },
+    {
+     "key": "stmRegen",
+     "label": "ฟื้น STM ต่อวิ",
+     "default": 10
+    },
+    {
+     "key": "rollCd",
+     "label": "Dash คูลดาวน์ วิ (STM ไม่ฟื้นระหว่างนี้)",
+     "default": 2
+    },
+    {
+     "key": "stmRoll",
+     "label": "Dash ใช้ STM (Lv 1)",
+     "default": 30
+    },
+    {
+     "key": "rollLv",
+     "label": "Dash ใช้ STM เพิ่มต่อเลเวล",
+     "default": 0.5
+    },
+    {
+     "key": "rollTime",
+     "label": "Dash พ้น hitbox ภายใน วิ (ไม่มีอมตะ)",
+     "default": 0.3
+    }
+   ]
+  },
+  {
+   "group": "PvP (ผู้เล่นตีผู้เล่นเท่านั้น ไม่กระทบมอน)",
+   "keys": [
+    {
+     "key": "pvpLo",
+     "label": "PvP ตัวคูณดาเมจ ที่ Lv 1",
+     "default": 0.8
+    },
+    {
+     "key": "pvpHi",
+     "label": "PvP ตัวคูณดาเมจ ที่ Lv 100 (ระหว่างนั้นไล่ตามเลเวล)",
+     "default": 0.25
+    },
+    {
+     "key": "pvpSkill",
+     "label": "PvP ตัวคูณดาเมจสกิลเพิ่มอีกชั้น",
+     "default": 0.5
+    },
+    {
+     "key": "pvpCap",
+     "label": "PvP ดาเมจครั้งเดียวไม่เกิน % Max HP เป้าหมาย",
+     "default": 20
+    }
+   ]
+  },
+  {
+   "group": "จังหวะการต่อสู้ (ฝีมือ)",
+   "keys": [
+    {
+     "key": "atkWind",
+     "label": "ตีปกติ ง้าง วิ",
+     "default": 0.15
+    },
+    {
+     "key": "atkRec",
+     "label": "ตีปกติ ค้างหลังตี วิ",
+     "default": 0.15
+    },
+    {
+     "key": "skWindMul",
+     "label": "สกิลกายภาพ ง้างเพิ่ม วิ ต่อตัวคูณสกิล 1",
+     "default": 0.1
+    },
+    {
+     "key": "skRec",
+     "label": "สกิล ค้างหลังออกท่า วิ",
+     "default": 0.5
+    },
+    {
+     "key": "monWind",
+     "label": "มอนง้างก่อนตี วิ",
+     "default": 0.35
+    },
+    {
+     "key": "potTime",
+     "label": "ดื่มยาใช้เวลา วิ (โดนตีแล้วยาหาย)",
+     "default": 0.8
+    },
+    {
+     "key": "guardTime",
+     "label": "ตั้งการ์ดได้นาน วิ",
+     "default": 0.6
+    },
+    {
+     "key": "guardCd",
+     "label": "การ์ดคูลดาวน์หลังปล่อย วิ",
+     "default": 0.4
+    },
+    {
+     "key": "guardRed",
+     "label": "การ์ดลดดาเมจ %",
+     "default": 70
+    },
+    {
+     "key": "guardStm",
+     "label": "การ์ดใช้ STM ต่อครั้งที่โดน",
+     "default": 15
+    },
+    {
+     "key": "gbMul",
+     "label": "สกิลกินการ์ด STM คูณ",
+     "default": 3
+    },
+    {
+     "key": "parryWin",
+     "label": "ปัดท่า: กดการ์ดก่อนโดนไม่เกิน วิ",
+     "default": 0.15
+    },
+    {
+     "key": "parryStun",
+     "label": "โดนปัดท่าแล้วเสียจังหวะ วิ",
+     "default": 0.6
+    },
+    {
+     "key": "gbStun",
+     "label": "การ์ดแตกแล้วมึน วิ",
+     "default": 1
+    },
+    {
+     "key": "ccImm",
+     "label": "PvP หลังโดนสตัน กันสตันซ้ำ วิ",
+     "default": 2
+    }
+   ]
+  },
+  {
+   "group": "ตีบวกอุปกรณ์",
+   "keys": [
+    {
+     "key": "upMax",
+     "label": "ตีบวกได้สูงสุด +",
+     "default": 10
+    },
+    {
+     "key": "upLo",
+     "label": "+1 ถึง +5 เพิ่มค่าหลักของไอเท็ม % ต่อขั้น",
+     "default": 4
+    },
+    {
+     "key": "upHi",
+     "label": "+6 ขึ้นไป เพิ่ม % ต่อขั้น",
+     "default": 6
+    },
+    {
+     "key": "upSafe",
+     "label": "ตีถึงขั้นนี้สำเร็จ 100%",
+     "default": 3
+    },
+    {
+     "key": "upStep",
+     "label": "หลังจากนั้นโอกาสสำเร็จลดลง % ต่อขั้น",
+     "default": 10
+    },
+    {
+     "key": "upMinR",
+     "label": "โอกาสสำเร็จต่ำสุด %",
+     "default": 30
+    },
+    {
+     "key": "upDrop",
+     "label": "ตีขั้นนี้ขึ้นไป พลาดแล้วถอย 1 ขั้น",
+     "default": 6
+    },
+    {
+     "key": "upGold",
+     "label": "ค่าตีต่อครั้ง = Gold มอนระดับนั้น × ขั้น ×",
+     "default": 5
+    }
+   ]
+  },
+  {
+   "group": "จังหวะเก็บเลเวล (เป้า)",
+   "keys": [
+    {
+     "key": "lvMin1",
+     "label": "เป้า นาทีต่อเลเวล ที่ Lv 1",
+     "default": 0.5
+    },
+    {
+     "key": "lvMin99",
+     "label": "เป้า นาทีต่อเลเวล ที่ Lv 99",
+     "default": 80
+    },
+    {
+     "key": "lvTravel",
+     "label": "หามอน/เดินไปตัวถัดไป วิต่อตัว (สมมติ)",
+     "default": 10
+    },
+    {
+     "key": "lvTol",
+     "label": "ยอมให้คลาดจากเป้า ±%",
+     "default": 25
+    }
+   ]
+  },
+  {
+   "group": "ยา (ชีตสกุลเงิน)",
+   "keys": [
+    {
+     "key": "potHp",
+     "label": "ยาฟื้น HP เล็ก +HP",
+     "default": 50
+    },
+    {
+     "key": "potMp",
+     "label": "ยาฟื้น MP เล็ก +MP",
+     "default": 30
+    }
+   ]
+  }
+ ],
+ "statOrder": [
+  {
+   "key": "pHP",
+   "label": "HP"
+  },
+  {
+   "key": "pMP",
+   "label": "MP"
+  },
+  {
+   "key": "pSTM",
+   "label": "STM"
+  },
+  {
+   "key": "STR",
+   "label": "STR"
+  },
+  {
+   "key": "AGI",
+   "label": "AGI"
+  },
+  {
+   "key": "DEX",
+   "label": "DEX"
+  },
+  {
+   "key": "TEC",
+   "label": "INT"
+  },
+  {
+   "key": "VIT",
+   "label": "VIT"
+  },
+  {
+   "key": "LUC",
+   "label": "LUC"
+  }
+ ],
+ "mainStats": [
+  "STR",
+  "AGI",
+  "DEX",
+  "TEC",
+  "VIT",
+  "LUC"
+ ],
+ "caps": [
+  {
+   "stat": "eva",
+   "capKey": "capEva"
+  },
+  {
+   "stat": "crit",
+   "capKey": "capCrit"
+  },
+  {
+   "stat": "cdmg",
+   "capKey": "capCdmg"
+  },
+  {
+   "stat": "aspd",
+   "capKey": "capAspd"
+  },
+  {
+   "stat": "cspd",
+   "capKey": "capCspd"
+  },
+  {
+   "stat": "pen",
+   "capKey": "capPen"
+  },
+  {
+   "stat": "blk",
+   "capKey": "capBlk"
+  },
+  {
+   "stat": "cdr",
+   "capKey": "capCdr"
+  },
+  {
+   "stat": "ccres",
+   "capKey": "capRes"
+  },
+  {
+   "stat": "mspd",
+   "capKey": "capMspd"
+  }
+ ],
+ "elements": [
+  "fire",
+  "water",
+  "earth",
+  "wind",
+  "light",
+  "dark"
+ ],
+ "elementBeats": {
+  "fire": "wind",
+  "water": "fire",
+  "earth": "water",
+  "wind": "earth",
+  "light": "dark",
+  "dark": "light"
+ },
+ "neutralBase": [
+  10,
+  10,
+  10,
+  10,
+  10,
+  10,
+  10,
+  10,
+  10
+ ],
+ "races": [
+  {
+   "index": 0,
+   "id": "human",
+   "th": "มนุษย์",
+   "en": "Human",
+   "faction": "มนุษย์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "passive": {
+    "name": "ปรับตัวได้ทุกทาง",
+    "desc": "ค่าสถานะหลักทั้ง 6 ตัว +2%",
+    "condition": null,
+    "notModelled": false,
+    "pm": 1.02
+   }
+  },
+  {
+   "index": 1,
+   "id": "halfling",
+   "th": "ฮาล์ฟลิ่ง",
+   "en": "Halfling",
+   "faction": "มนุษย์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 8,
+    "MP": 10,
+    "STM": 11,
+    "STR": 7,
+    "AGI": 13,
+    "DEX": 12,
+    "INT": 8,
+    "VIT": 9,
+    "LUC": 12
+   },
+   "passive": {
+    "name": "โชคเข้าข้าง",
+    "desc": "EVA +4% · หลบการโจมตีได้ (หลบเองหรือ Dash) การโจมตีครั้งถัดไปคริแน่นอน · คูลดาวน์ 10 วิ",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "eva": 4
+    },
+    "luck": 10
+   }
+  },
+  {
+   "index": 2,
+   "id": "goliath",
+   "th": "ยักษ์ภูเขา",
+   "en": "Goliath",
+   "faction": "มนุษย์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 13,
+    "MP": 8,
+    "STM": 12,
+    "STR": 13,
+    "AGI": 8,
+    "DEX": 8,
+    "INT": 7,
+    "VIT": 12,
+    "LUC": 9
+   },
+   "passive": {
+    "name": "ยืนหยัดดั่งหินผา",
+    "desc": "CC RES +15% · ติดสตันหรือแช่แข็งสั้นลง",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "ccres": 15
+    }
+   }
+  },
+  {
+   "index": 3,
+   "id": "elf",
+   "th": "เอลฟ์",
+   "en": "Elf",
+   "faction": "เอลฟ์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 8,
+    "MP": 13,
+    "STM": 10,
+    "STR": 8,
+    "AGI": 12,
+    "DEX": 13,
+    "INT": 11,
+    "VIT": 7,
+    "LUC": 8
+   },
+   "passive": {
+    "name": "สายตาพรานป่า",
+    "desc": "ดาเมจธนูและอาวุธระยะไกล +2% ถึง 5%",
+    "condition": "ยิงจากระยะไกลสุด (+5%)",
+    "notModelled": false,
+    "bow": [
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "id": "dark-elf",
+   "th": "ดาร์กเอลฟ์",
+   "en": "Dark Elf",
+   "faction": "เอลฟ์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 8,
+    "MP": 11,
+    "STM": 11,
+    "STR": 10,
+    "AGI": 13,
+    "DEX": 12,
+    "INT": 11,
+    "VIT": 7,
+    "LUC": 7
+   },
+   "passive": {
+    "name": "คมดาบในเงามืด",
+    "desc": "โจมตีจากด้านหลังศัตรู CDMG +15%",
+    "condition": "ตีจากด้านหลัง",
+    "notModelled": false,
+    "ca": {
+     "cdmg": 15
+    }
+   }
+  },
+  {
+   "index": 5,
+   "id": "dwarf",
+   "th": "คนแคระ",
+   "en": "Dwarf",
+   "faction": "ช่างใต้ดิน",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 12,
+    "MP": 8,
+    "STM": 11,
+    "STR": 12,
+    "AGI": 7,
+    "DEX": 8,
+    "INT": 12,
+    "VIT": 13,
+    "LUC": 7
+   },
+   "passive": {
+    "name": "ช่างแห่งภูเขา",
+    "desc": "P.DEF +8% · แบกน้ำหนัก +20% · คราฟต์สำเร็จ +5%",
+    "condition": null,
+    "notModelled": false,
+    "dp": 8
+   }
+  },
+  {
+   "index": 6,
+   "id": "gnome",
+   "th": "โนม",
+   "en": "Gnome",
+   "faction": "ช่างใต้ดิน",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 8,
+    "MP": 12,
+    "STM": 10,
+    "STR": 7,
+    "AGI": 9,
+    "DEX": 12,
+    "INT": 14,
+    "VIT": 8,
+    "LUC": 10
+   },
+   "passive": {
+    "name": "หัวนักประดิษฐ์",
+    "desc": "CDR +5%",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "cdr": 5
+    }
+   }
+  },
+  {
+   "index": 7,
+   "id": "orc",
+   "th": "ออร์ค",
+   "en": "Orc",
+   "faction": "กรีนสกิน",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 13,
+    "MP": 7,
+    "STM": 11,
+    "STR": 14,
+    "AGI": 10,
+    "DEX": 8,
+    "INT": 7,
+    "VIT": 11,
+    "LUC": 9
+   },
+   "passive": {
+    "name": "เลือดบ้าคลั่ง",
+    "desc": "เมื่อ HP ต่ำกว่า 40% ได้ P.ATK +10%",
+    "condition": "HP ต่ำกว่า 40%",
+    "notModelled": false,
+    "cp": 10
+   }
+  },
+  {
+   "index": 8,
+   "id": "goblin",
+   "th": "ก็อบลิน",
+   "en": "Goblin",
+   "faction": "กรีนสกิน",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 7,
+    "MP": 10,
+    "STM": 12,
+    "STR": 8,
+    "AGI": 14,
+    "DEX": 12,
+    "INT": 8,
+    "VIT": 8,
+    "LUC": 11
+   },
+   "passive": {
+    "name": "พลังฝูง",
+    "desc": "ASPD +2% ต่อเพื่อนร่วมปาร์ตี้ที่อยู่ใกล้ 1 คน (สูงสุด +10%)",
+    "condition": "มีเพื่อนอยู่ใกล้ 5 คน",
+    "notModelled": false,
+    "ca": {
+     "aspd": 10
+    }
+   }
+  },
+  {
+   "index": 9,
+   "id": "troll",
+   "th": "โทรล",
+   "en": "Troll",
+   "faction": "กรีนสกิน",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 14,
+    "MP": 7,
+    "STM": 11,
+    "STR": 13,
+    "AGI": 9,
+    "DEX": 7,
+    "INT": 7,
+    "VIT": 13,
+    "LUC": 9
+   },
+   "passive": {
+    "name": "ร่างฟื้นคืน",
+    "desc": "ฟื้น HP 1% ทุก 5 วิ · หยุดฟื้น 5 วิเมื่อโดนธาตุไฟ",
+    "condition": null,
+    "notModelled": false,
+    "regen": 0.2
+   }
+  },
+  {
+   "index": 10,
+   "id": "ogre",
+   "th": "โอเกอร์",
+   "en": "Ogre",
+   "faction": "กรีนสกิน",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 14,
+    "MP": 6,
+    "STM": 10,
+    "STR": 15,
+    "AGI": 8,
+    "DEX": 7,
+    "INT": 7,
+    "VIT": 13,
+    "LUC": 10
+   },
+   "passive": {
+    "name": "หมัดยักษ์",
+    "desc": "ตีปกติโดน มีโอกาส 15% ทำให้ศัตรูสตัน 1 วิ · คูลดาวน์ 6 วิ · PvP สตัน 0.5 วิ และสั้นลงตาม CC RES ของเป้าหมาย",
+    "condition": null,
+    "notModelled": false,
+    "stun": [
+     15,
+     1,
+     6,
+     0.5
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "id": "aasimar",
+   "th": "เทวทูต",
+   "en": "Aasimar",
+   "faction": "สวรรค์–นรก",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 10,
+    "MP": 14,
+    "STM": 10,
+    "STR": 8,
+    "AGI": 9,
+    "DEX": 7,
+    "INT": 13,
+    "VIT": 11,
+    "LUC": 8
+   },
+   "passive": {
+    "name": "พรแห่งแสง",
+    "desc": "ยาและฮีลฟื้น HP +20% · Light RES +10%",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "er_light": 10
+    },
+    "heal": 20
+   }
+  },
+  {
+   "index": 12,
+   "id": "tiefling",
+   "th": "ทีฟลิ่ง",
+   "en": "Tiefling",
+   "faction": "สวรรค์–นรก",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 9,
+    "MP": 13,
+    "STM": 10,
+    "STR": 8,
+    "AGI": 11,
+    "DEX": 10,
+    "INT": 13,
+    "VIT": 8,
+    "LUC": 8
+   },
+   "passive": {
+    "name": "เลือดนรก",
+    "desc": "Fire ATK +5% และ Fire RES +15%",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "ea_fire": 5,
+     "er_fire": 15
+    }
+   }
+  },
+  {
+   "index": 13,
+   "id": "imp",
+   "th": "ปีศาจ/อิมป์",
+   "en": "Demon/Imp",
+   "faction": "สวรรค์–นรก",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 7,
+    "MP": 13,
+    "STM": 10,
+    "STR": 7,
+    "AGI": 13,
+    "DEX": 10,
+    "INT": 13,
+    "VIT": 7,
+    "LUC": 10
+   },
+   "passive": {
+    "name": "พลังแห่งความมืด",
+    "desc": "Dark ATK +10%",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "ea_dark": 10
+    }
+   }
+  },
+  {
+   "index": 14,
+   "id": "dragonborn",
+   "th": "เผ่ามังกร",
+   "en": "Dragonborn",
+   "faction": "มังกรและสัตว์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 12,
+    "MP": 11,
+    "STM": 10,
+    "STR": 13,
+    "AGI": 8,
+    "DEX": 8,
+    "INT": 9,
+    "VIT": 12,
+    "LUC": 7
+   },
+   "passive": {
+    "name": "เกล็ดมังกร",
+    "desc": "Elemental RES ทุกธาตุ +5%",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "er_fire": 5,
+     "er_water": 5,
+     "er_earth": 5,
+     "er_wind": 5,
+     "er_light": 5,
+     "er_dark": 5
+    }
+   }
+  },
+  {
+   "index": 15,
+   "id": "beastfolk",
+   "th": "มนุษย์สัตว์",
+   "en": "Beastfolk",
+   "faction": "มังกรและสัตว์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 9,
+    "MP": 7,
+    "STM": 13,
+    "STR": 11,
+    "AGI": 14,
+    "DEX": 11,
+    "INT": 7,
+    "VIT": 8,
+    "LUC": 10
+   },
+   "passive": {
+    "name": "สัญชาตญาณนักล่า",
+    "desc": "CRIT +10% กับศัตรูที่มี HP ต่ำกว่า 30%",
+    "condition": "ศัตรู HP ต่ำกว่า 30%",
+    "notModelled": false,
+    "ca": {
+     "crit": 10
+    }
+   }
+  },
+  {
+   "index": 16,
+   "id": "birdfolk",
+   "th": "มนุษย์นก",
+   "en": "Birdfolk",
+   "faction": "มังกรและสัตว์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 8,
+    "MP": 10,
+    "STM": 13,
+    "STR": 7,
+    "AGI": 13,
+    "DEX": 12,
+    "INT": 9,
+    "VIT": 7,
+    "LUC": 11
+   },
+   "passive": {
+    "name": "ตาเหยี่ยวลมบน",
+    "desc": "ACC +4% · วิ่งใช้ STM −15% (Dash ใช้ STM เท่าเดิม)",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "acc": 4
+    },
+    "run": 0.85
+   }
+  },
+  {
+   "index": 17,
+   "id": "mermaid",
+   "th": "เงือก",
+   "en": "Mermaid",
+   "faction": "มังกรและสัตว์",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 10,
+    "MP": 14,
+    "STM": 11,
+    "STR": 7,
+    "AGI": 11,
+    "DEX": 8,
+    "INT": 13,
+    "VIT": 8,
+    "LUC": 8
+   },
+   "passive": {
+    "name": "เสียงเพลงแห่งทะเล",
+    "desc": "CSPD +5% · ฟื้น MP +30% (1.5 → 1.95 ต่อวิ)",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "cspd": 5
+    },
+    "mpr": 30
+   }
+  },
+  {
+   "index": 18,
+   "id": "vampire",
+   "th": "แวมไพร์",
+   "en": "Vampire",
+   "faction": "อันเดด",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 9,
+    "MP": 11,
+    "STM": 10,
+    "STR": 11,
+    "AGI": 12,
+    "DEX": 11,
+    "INT": 11,
+    "VIT": 8,
+    "LUC": 7
+   },
+   "passive": {
+    "name": "กระหายเลือด",
+    "desc": "Life Steal 4% (กลางวันเหลือ 2%)",
+    "condition": "กลางคืน (4%)",
+    "notModelled": false,
+    "a": {
+     "ls": 2
+    },
+    "ca": {
+     "ls": 2
+    }
+   }
+  },
+  {
+   "index": 19,
+   "id": "undead",
+   "th": "อันเดด",
+   "en": "Undead",
+   "faction": "อันเดด",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 11,
+    "MP": 11,
+    "STM": 13,
+    "STR": 11,
+    "AGI": 8,
+    "DEX": 8,
+    "INT": 10,
+    "VIT": 12,
+    "LUC": 6
+   },
+   "passive": {
+    "name": "ไม่ยอมตาย",
+    "desc": "โดนโจมตีถึงตาย HP ค้างที่ 1 และอมตะ 2 วิ · ได้ 1 ครั้งต่อการต่อสู้ (คูลดาวน์ 180 วิ)",
+    "condition": null,
+    "notModelled": false,
+    "undy": 2
+   }
+  },
+  {
+   "index": 20,
+   "id": "golem",
+   "th": "โกเลม",
+   "en": "Golem",
+   "faction": "หุ่นและธาตุ",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 15,
+    "MP": 6,
+    "STM": 11,
+    "STR": 12,
+    "AGI": 6,
+    "DEX": 7,
+    "INT": 8,
+    "VIT": 15,
+    "LUC": 10
+   },
+   "passive": {
+    "name": "ร่างศิลา",
+    "desc": "ได้รับดาเมจกายภาพ −6%",
+    "condition": null,
+    "notModelled": false,
+    "pt": 0.94
+   }
+  },
+  {
+   "index": 21,
+   "id": "slime",
+   "th": "สไลม์",
+   "en": "Slime",
+   "faction": "หุ่นและธาตุ",
+   "base": {
+    "HP": 10,
+    "MP": 10,
+    "STM": 10,
+    "STR": 10,
+    "AGI": 10,
+    "DEX": 10,
+    "INT": 10,
+    "VIT": 10,
+    "LUC": 10
+   },
+   "sheetBase": {
+    "HP": 14,
+    "MP": 12,
+    "STM": 10,
+    "STR": 7,
+    "AGI": 8,
+    "DEX": 7,
+    "INT": 11,
+    "VIT": 11,
+    "LUC": 10
+   },
+   "passive": {
+    "name": "ดูดซับ",
+    "desc": "Life Steal 2% · ฆ่าศัตรูแล้วฟื้น HP 5%",
+    "condition": null,
+    "notModelled": false,
+    "a": {
+     "ls": 2
+    }
+   }
+  }
+ ],
+ "presets": [
+  {
+   "id": "phys",
+   "name": "กายภาพ",
+   "weights": {
+    "STR": 4,
+    "DEX": 2,
+    "VIT": 3,
+    "AGI": 1
+   }
+  },
+  {
+   "id": "magic",
+   "name": "เวท",
+   "weights": {
+    "TEC": 7,
+    "VIT": 2,
+    "AGI": 1
+   }
+  },
+  {
+   "id": "tank",
+   "name": "แทงก์",
+   "weights": {
+    "VIT": 8,
+    "STR": 1,
+    "AGI": 1
+   }
+  },
+  {
+   "id": "agile",
+   "name": "ว่องไว/คริ",
+   "weights": {
+    "AGI": 4,
+    "DEX": 3,
+    "LUC": 2,
+    "STR": 1
+   }
+  },
+  {
+   "id": "even",
+   "name": "เท่ากันทุกค่า",
+   "weights": {
+    "STR": 1,
+    "AGI": 1,
+    "DEX": 1,
+    "TEC": 1,
+    "VIT": 1,
+    "LUC": 1
+   }
+  }
+ ],
+ "tiers": [
+  {
+   "tier": 1,
+   "material": "ฝึกหัด",
+   "minLevel": 1
+  },
+  {
+   "tier": 2,
+   "material": "เหล็ก",
+   "minLevel": 5
+  },
+  {
+   "tier": 3,
+   "material": "เหล็กกล้า",
+   "minLevel": 10
+  },
+  {
+   "tier": 4,
+   "material": "อัศวิน",
+   "minLevel": 20
+  },
+  {
+   "tier": 5,
+   "material": "รูน",
+   "minLevel": 30
+  },
+  {
+   "tier": 6,
+   "material": "คริสตัล",
+   "minLevel": 45
+  },
+  {
+   "tier": 7,
+   "material": "มิธริล",
+   "minLevel": 60
+  },
+  {
+   "tier": 8,
+   "material": "อสูร",
+   "minLevel": 80
+  },
+  {
+   "tier": 9,
+   "material": "ตำนาน",
+   "minLevel": 100
+  }
+ ],
+ "tierBase": {
+  "weaponAtk": [
+   6,
+   12,
+   20,
+   34,
+   48,
+   68,
+   88,
+   115,
+   140
+  ],
+  "armorDef": [
+   5,
+   9,
+   14,
+   24,
+   34,
+   48,
+   62,
+   80,
+   100
+  ]
+ },
+ "slots": [
+  {
+   "id": "weapon",
+   "name": "อาวุธ"
+  },
+  {
+   "id": "offhand",
+   "name": "มือรอง"
+  },
+  {
+   "id": "head",
+   "name": "หมวก"
+  },
+  {
+   "id": "body",
+   "name": "เกราะ"
+  },
+  {
+   "id": "legs",
+   "name": "กางเกงเกราะ"
+  },
+  {
+   "id": "gloves",
+   "name": "ถุงมือ"
+  },
+  {
+   "id": "boots",
+   "name": "รองเท้า"
+  },
+  {
+   "id": "ring",
+   "name": "แหวน"
+  },
+  {
+   "id": "neck",
+   "name": "สร้อยคอ"
+  }
+ ],
+ "families": [
+  {
+   "id": "sword",
+   "slot": "weapon",
+   "name": "ดาบ",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่",
+   "hands": 2,
+   "magic": false
+  },
+  {
+   "id": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่",
+   "hands": 2,
+   "magic": false
+  },
+  {
+   "id": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้น",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือ",
+   "hands": 2,
+   "magic": false
+  },
+  {
+   "id": "bow",
+   "slot": "weapon",
+   "name": "ธนู",
+   "hands": 2,
+   "magic": false
+  },
+  {
+   "id": "spear",
+   "slot": "weapon",
+   "name": "หอก",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "staff",
+   "slot": "weapon",
+   "name": "คฑา",
+   "hands": 2,
+   "magic": true
+  },
+  {
+   "id": "book",
+   "slot": "weapon",
+   "name": "สมุดเวท",
+   "hands": 1,
+   "magic": true
+  },
+  {
+   "id": "shield",
+   "slot": "offhand",
+   "name": "โล่",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "helm",
+   "slot": "head",
+   "name": "หมวก",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "heavy",
+   "slot": "body",
+   "name": "เกราะหนัก",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "light",
+   "slot": "body",
+   "name": "เกราะเบา",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวท",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะ",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือ",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "boots",
+   "slot": "boots",
+   "name": "รองเท้า",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์",
+   "hands": 1,
+   "magic": false
+  },
+  {
+   "id": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ",
+   "hands": 1,
+   "magic": false
+  }
+ ],
+ "items": [
+  {
+   "id": "sword-0",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 6,
+    "matk": 1.8
+   }
+  },
+  {
+   "id": "sword-1",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 12,
+    "matk": 3.6
+   }
+  },
+  {
+   "id": "sword-2",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 20,
+    "matk": 6
+   }
+  },
+  {
+   "id": "sword-3",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 34,
+    "matk": 10.2,
+    "STR": 1
+   }
+  },
+  {
+   "id": "sword-4",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบรูน (แสง)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "light",
+   "stats": {
+    "patk": 48,
+    "matk": 14.4,
+    "STR": 1,
+    "ea_light": 5
+   }
+  },
+  {
+   "id": "sword-5",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบคริสตัล (มืด)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "dark",
+   "stats": {
+    "patk": 68,
+    "matk": 20.4,
+    "STR": 1,
+    "ea_dark": 10
+   }
+  },
+  {
+   "id": "sword-6",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบมิธริล (ไฟ)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "fire",
+   "stats": {
+    "patk": 88,
+    "matk": 26.4,
+    "STR": 2,
+    "ea_fire": 15
+   }
+  },
+  {
+   "id": "sword-7",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบอสูร (น้ำ)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "water",
+   "stats": {
+    "patk": 115,
+    "matk": 34.5,
+    "STR": 2,
+    "ea_water": 20
+   }
+  },
+  {
+   "id": "sword-8",
+   "family": "sword",
+   "slot": "weapon",
+   "name": "ดาบตำนาน (ดิน)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "earth",
+   "stats": {
+    "patk": 140,
+    "matk": 42,
+    "STR": 2,
+    "ea_earth": 25
+   }
+  },
+  {
+   "id": "greatsword-0",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่ฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 8.1,
+    "aspd": -10
+   }
+  },
+  {
+   "id": "greatsword-1",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่เหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 16.2,
+    "aspd": -10,
+    "pen": 1
+   }
+  },
+  {
+   "id": "greatsword-2",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่เหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 27,
+    "aspd": -10,
+    "pen": 2
+   }
+  },
+  {
+   "id": "greatsword-3",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่อัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 45.9,
+    "aspd": -10,
+    "pen": 3,
+    "STR": 1
+   }
+  },
+  {
+   "id": "greatsword-4",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่รูน (มืด)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 2,
+   "element": "dark",
+   "stats": {
+    "patk": 64.8,
+    "aspd": -10,
+    "pen": 4,
+    "STR": 1,
+    "ea_dark": 5
+   }
+  },
+  {
+   "id": "greatsword-5",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่คริสตัล (ไฟ)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 2,
+   "element": "fire",
+   "stats": {
+    "patk": 91.8,
+    "aspd": -10,
+    "pen": 5,
+    "STR": 1,
+    "ea_fire": 10
+   }
+  },
+  {
+   "id": "greatsword-6",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่มิธริล (น้ำ)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 2,
+   "element": "water",
+   "stats": {
+    "patk": 118.8,
+    "aspd": -10,
+    "pen": 6,
+    "STR": 2,
+    "ea_water": 15
+   }
+  },
+  {
+   "id": "greatsword-7",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่อสูร (ดิน)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 2,
+   "element": "earth",
+   "stats": {
+    "patk": 155.3,
+    "aspd": -10,
+    "pen": 7,
+    "STR": 2,
+    "ea_earth": 20
+   }
+  },
+  {
+   "id": "greatsword-8",
+   "family": "greatsword",
+   "slot": "weapon",
+   "name": "ดาบใหญ่ตำนาน (ลม)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 2,
+   "element": "wind",
+   "stats": {
+    "patk": 189,
+    "aspd": -10,
+    "pen": 8,
+    "STR": 2,
+    "ea_wind": 25
+   }
+  },
+  {
+   "id": "dual-0",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่ฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 5.1,
+    "aspd": 15,
+    "crit": 2
+   }
+  },
+  {
+   "id": "dual-1",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่เหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 10.2,
+    "aspd": 15,
+    "crit": 2
+   }
+  },
+  {
+   "id": "dual-2",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่เหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 17,
+    "aspd": 15,
+    "crit": 2
+   }
+  },
+  {
+   "id": "dual-3",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่อัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 28.9,
+    "aspd": 15,
+    "crit": 2,
+    "AGI": 1
+   }
+  },
+  {
+   "id": "dual-4",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่รูน (ไฟ)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 2,
+   "element": "fire",
+   "stats": {
+    "patk": 40.8,
+    "aspd": 15,
+    "crit": 2,
+    "AGI": 1,
+    "ea_fire": 5
+   }
+  },
+  {
+   "id": "dual-5",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่คริสตัล (น้ำ)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 2,
+   "element": "water",
+   "stats": {
+    "patk": 57.8,
+    "aspd": 15,
+    "crit": 2,
+    "AGI": 1,
+    "ea_water": 10
+   }
+  },
+  {
+   "id": "dual-6",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่มิธริล (ดิน)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 2,
+   "element": "earth",
+   "stats": {
+    "patk": 74.8,
+    "aspd": 15,
+    "crit": 2,
+    "AGI": 2,
+    "ea_earth": 15
+   }
+  },
+  {
+   "id": "dual-7",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่อสูร (ลม)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 2,
+   "element": "wind",
+   "stats": {
+    "patk": 97.8,
+    "aspd": 15,
+    "crit": 2,
+    "AGI": 2,
+    "ea_wind": 20
+   }
+  },
+  {
+   "id": "dual-8",
+   "family": "dual",
+   "slot": "weapon",
+   "name": "ดาบคู่ตำนาน (แสง)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 2,
+   "element": "light",
+   "stats": {
+    "patk": 119,
+    "aspd": 15,
+    "crit": 2,
+    "AGI": 2,
+    "ea_light": 25
+   }
+  },
+  {
+   "id": "dagger-0",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 4.5,
+    "crit": 4,
+    "aspd": 10
+   }
+  },
+  {
+   "id": "dagger-1",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 9,
+    "crit": 4.5,
+    "aspd": 10
+   }
+  },
+  {
+   "id": "dagger-2",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 15,
+    "crit": 5,
+    "aspd": 10
+   }
+  },
+  {
+   "id": "dagger-3",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 25.5,
+    "crit": 5.5,
+    "aspd": 10,
+    "DEX": 1
+   }
+  },
+  {
+   "id": "dagger-4",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นรูน (น้ำ)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "water",
+   "stats": {
+    "patk": 36,
+    "crit": 6,
+    "aspd": 10,
+    "DEX": 1,
+    "ea_water": 5
+   }
+  },
+  {
+   "id": "dagger-5",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นคริสตัล (ดิน)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "earth",
+   "stats": {
+    "patk": 51,
+    "crit": 6.5,
+    "aspd": 10,
+    "DEX": 1,
+    "ea_earth": 10
+   }
+  },
+  {
+   "id": "dagger-6",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นมิธริล (ลม)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "wind",
+   "stats": {
+    "patk": 66,
+    "crit": 7,
+    "aspd": 10,
+    "DEX": 2,
+    "ea_wind": 15
+   }
+  },
+  {
+   "id": "dagger-7",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นอสูร (แสง)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "light",
+   "stats": {
+    "patk": 86.3,
+    "crit": 7.5,
+    "aspd": 10,
+    "DEX": 2,
+    "ea_light": 20
+   }
+  },
+  {
+   "id": "dagger-8",
+   "family": "dagger",
+   "slot": "weapon",
+   "name": "มีดสั้นตำนาน (มืด)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "dark",
+   "stats": {
+    "patk": 105,
+    "crit": 8,
+    "aspd": 10,
+    "DEX": 2,
+    "ea_dark": 25
+   }
+  },
+  {
+   "id": "knuckle-0",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 5.1,
+    "aspd": 20
+   }
+  },
+  {
+   "id": "knuckle-1",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 10.2,
+    "aspd": 20
+   }
+  },
+  {
+   "id": "knuckle-2",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 17,
+    "aspd": 20
+   }
+  },
+  {
+   "id": "knuckle-3",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมืออัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 28.9,
+    "aspd": 20,
+    "STR": 1
+   }
+  },
+  {
+   "id": "knuckle-4",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือรูน (ดิน)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 2,
+   "element": "earth",
+   "stats": {
+    "patk": 40.8,
+    "aspd": 20,
+    "STR": 1,
+    "ea_earth": 5
+   }
+  },
+  {
+   "id": "knuckle-5",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือคริสตัล (ลม)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 2,
+   "element": "wind",
+   "stats": {
+    "patk": 57.8,
+    "aspd": 20,
+    "STR": 1,
+    "ea_wind": 10
+   }
+  },
+  {
+   "id": "knuckle-6",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือมิธริล (แสง)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 2,
+   "element": "light",
+   "stats": {
+    "patk": 74.8,
+    "aspd": 20,
+    "STR": 2,
+    "ea_light": 15
+   }
+  },
+  {
+   "id": "knuckle-7",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมืออสูร (มืด)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 2,
+   "element": "dark",
+   "stats": {
+    "patk": 97.8,
+    "aspd": 20,
+    "STR": 2,
+    "ea_dark": 20
+   }
+  },
+  {
+   "id": "knuckle-8",
+   "family": "knuckle",
+   "slot": "weapon",
+   "name": "สนับมือตำนาน (ไฟ)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 2,
+   "element": "fire",
+   "stats": {
+    "patk": 119,
+    "aspd": 20,
+    "STR": 2,
+    "ea_fire": 25
+   }
+  },
+  {
+   "id": "bow-0",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 5.7,
+    "acc": 3
+   }
+  },
+  {
+   "id": "bow-1",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 11.4,
+    "acc": 3.5
+   }
+  },
+  {
+   "id": "bow-2",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 19,
+    "acc": 4
+   }
+  },
+  {
+   "id": "bow-3",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "patk": 32.3,
+    "acc": 4.5,
+    "DEX": 1
+   }
+  },
+  {
+   "id": "bow-4",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูรูน (ลม)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 2,
+   "element": "wind",
+   "stats": {
+    "patk": 45.6,
+    "acc": 5,
+    "DEX": 1,
+    "ea_wind": 5
+   }
+  },
+  {
+   "id": "bow-5",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูคริสตัล (แสง)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 2,
+   "element": "light",
+   "stats": {
+    "patk": 64.6,
+    "acc": 5.5,
+    "DEX": 1,
+    "ea_light": 10
+   }
+  },
+  {
+   "id": "bow-6",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูมิธริล (มืด)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 2,
+   "element": "dark",
+   "stats": {
+    "patk": 83.6,
+    "acc": 6,
+    "DEX": 2,
+    "ea_dark": 15
+   }
+  },
+  {
+   "id": "bow-7",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูอสูร (ไฟ)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 2,
+   "element": "fire",
+   "stats": {
+    "patk": 109.3,
+    "acc": 6.5,
+    "DEX": 2,
+    "ea_fire": 20
+   }
+  },
+  {
+   "id": "bow-8",
+   "family": "bow",
+   "slot": "weapon",
+   "name": "ธนูตำนาน (น้ำ)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 2,
+   "element": "water",
+   "stats": {
+    "patk": 133,
+    "acc": 7,
+    "DEX": 2,
+    "ea_water": 25
+   }
+  },
+  {
+   "id": "spear-0",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 6.6,
+    "pen": 3
+   }
+  },
+  {
+   "id": "spear-1",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 13.2,
+    "pen": 4
+   }
+  },
+  {
+   "id": "spear-2",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 22,
+    "pen": 5
+   }
+  },
+  {
+   "id": "spear-3",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 37.4,
+    "pen": 6,
+    "VIT": 1
+   }
+  },
+  {
+   "id": "spear-4",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกรูน (แสง)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "light",
+   "stats": {
+    "patk": 52.8,
+    "pen": 7,
+    "VIT": 1,
+    "ea_light": 5
+   }
+  },
+  {
+   "id": "spear-5",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกคริสตัล (มืด)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "dark",
+   "stats": {
+    "patk": 74.8,
+    "pen": 8,
+    "VIT": 1,
+    "ea_dark": 10
+   }
+  },
+  {
+   "id": "spear-6",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกมิธริล (ไฟ)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "fire",
+   "stats": {
+    "patk": 96.8,
+    "pen": 9,
+    "VIT": 2,
+    "ea_fire": 15
+   }
+  },
+  {
+   "id": "spear-7",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกอสูร (น้ำ)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "water",
+   "stats": {
+    "patk": 126.5,
+    "pen": 10,
+    "VIT": 2,
+    "ea_water": 20
+   }
+  },
+  {
+   "id": "spear-8",
+   "family": "spear",
+   "slot": "weapon",
+   "name": "หอกตำนาน (ดิน)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "earth",
+   "stats": {
+    "patk": 154,
+    "pen": 11,
+    "VIT": 2,
+    "ea_earth": 25
+   }
+  },
+  {
+   "id": "staff-0",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑาฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "matk": 7.5,
+    "patk": 1.8,
+    "cspd": 5
+   }
+  },
+  {
+   "id": "staff-1",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑาเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "matk": 15,
+    "patk": 3.6,
+    "cspd": 5
+   }
+  },
+  {
+   "id": "staff-2",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑาเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "matk": 25,
+    "patk": 6,
+    "cspd": 5
+   }
+  },
+  {
+   "id": "staff-3",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑาอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 2,
+   "element": "none",
+   "stats": {
+    "matk": 42.5,
+    "patk": 10.2,
+    "cspd": 5,
+    "TEC": 1
+   }
+  },
+  {
+   "id": "staff-4",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑารูน (มืด)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 2,
+   "element": "dark",
+   "stats": {
+    "matk": 60,
+    "patk": 14.4,
+    "cspd": 5,
+    "TEC": 1,
+    "ea_dark": 5
+   }
+  },
+  {
+   "id": "staff-5",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑาคริสตัล (ไฟ)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 2,
+   "element": "fire",
+   "stats": {
+    "matk": 85,
+    "patk": 20.4,
+    "cspd": 5,
+    "TEC": 1,
+    "ea_fire": 10
+   }
+  },
+  {
+   "id": "staff-6",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑามิธริล (น้ำ)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 2,
+   "element": "water",
+   "stats": {
+    "matk": 110,
+    "patk": 26.4,
+    "cspd": 5,
+    "TEC": 2,
+    "ea_water": 15
+   }
+  },
+  {
+   "id": "staff-7",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑาอสูร (ดิน)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 2,
+   "element": "earth",
+   "stats": {
+    "matk": 143.8,
+    "patk": 34.5,
+    "cspd": 5,
+    "TEC": 2,
+    "ea_earth": 20
+   }
+  },
+  {
+   "id": "staff-8",
+   "family": "staff",
+   "slot": "weapon",
+   "name": "คฑาตำนาน (ลม)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 2,
+   "element": "wind",
+   "stats": {
+    "matk": 175,
+    "patk": 42,
+    "cspd": 5,
+    "TEC": 2,
+    "ea_wind": 25
+   }
+  },
+  {
+   "id": "book-0",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "matk": 6,
+    "patk": 1.2,
+    "maxMP": 10,
+    "cdr": 2
+   }
+  },
+  {
+   "id": "book-1",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "matk": 12,
+    "patk": 2.4,
+    "maxMP": 20,
+    "cdr": 3
+   }
+  },
+  {
+   "id": "book-2",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "matk": 20,
+    "patk": 4,
+    "maxMP": 30,
+    "cdr": 4
+   }
+  },
+  {
+   "id": "book-3",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "matk": 34,
+    "patk": 6.8,
+    "maxMP": 40,
+    "cdr": 5,
+    "TEC": 1
+   }
+  },
+  {
+   "id": "book-4",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทรูน (ไฟ)",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "fire",
+   "stats": {
+    "matk": 48,
+    "patk": 9.6,
+    "maxMP": 50,
+    "cdr": 6,
+    "TEC": 1,
+    "ea_fire": 5
+   }
+  },
+  {
+   "id": "book-5",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทคริสตัล (น้ำ)",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "water",
+   "stats": {
+    "matk": 68,
+    "patk": 13.6,
+    "maxMP": 60,
+    "cdr": 7,
+    "TEC": 1,
+    "ea_water": 10
+   }
+  },
+  {
+   "id": "book-6",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทมิธริล (ดิน)",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "earth",
+   "stats": {
+    "matk": 88,
+    "patk": 17.6,
+    "maxMP": 70,
+    "cdr": 8,
+    "TEC": 2,
+    "ea_earth": 15
+   }
+  },
+  {
+   "id": "book-7",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทอสูร (ลม)",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "wind",
+   "stats": {
+    "matk": 115,
+    "patk": 23,
+    "maxMP": 80,
+    "cdr": 9,
+    "TEC": 2,
+    "ea_wind": 20
+   }
+  },
+  {
+   "id": "book-8",
+   "family": "book",
+   "slot": "weapon",
+   "name": "สมุดเวทตำนาน (แสง)",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "light",
+   "stats": {
+    "matk": 140,
+    "patk": 28,
+    "maxMP": 90,
+    "cdr": 10,
+    "TEC": 2,
+    "ea_light": 25
+   }
+  },
+  {
+   "id": "shield-0",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่ฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 3.5,
+    "mdef": 2,
+    "blk": 8,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-1",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่เหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 6.3,
+    "mdef": 3.6,
+    "blk": 11,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-2",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่เหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 9.8,
+    "mdef": 5.6,
+    "blk": 14,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-3",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่อัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 16.8,
+    "mdef": 9.6,
+    "blk": 17,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-4",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่รูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 23.8,
+    "mdef": 13.6,
+    "blk": 20,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-5",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่คริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 33.6,
+    "mdef": 19.2,
+    "blk": 23,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-6",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่มิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 43.4,
+    "mdef": 24.8,
+    "blk": 26,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-7",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่อสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 56,
+    "mdef": 32,
+    "blk": 29,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "shield-8",
+   "family": "shield",
+   "slot": "offhand",
+   "name": "โล่ตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 70,
+    "mdef": 40,
+    "blk": 32,
+    "mspd": -2
+   }
+  },
+  {
+   "id": "helm-0",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 1.8,
+    "mdef": 1.5,
+    "maxHP": 8
+   }
+  },
+  {
+   "id": "helm-1",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 3.2,
+    "mdef": 2.7,
+    "maxHP": 20
+   }
+  },
+  {
+   "id": "helm-2",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 4.9,
+    "mdef": 4.2,
+    "maxHP": 32
+   }
+  },
+  {
+   "id": "helm-3",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 8.4,
+    "mdef": 7.2,
+    "maxHP": 44
+   }
+  },
+  {
+   "id": "helm-4",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกรูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 11.9,
+    "mdef": 10.2,
+    "maxHP": 56
+   }
+  },
+  {
+   "id": "helm-5",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกคริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 16.8,
+    "mdef": 14.4,
+    "maxHP": 68
+   }
+  },
+  {
+   "id": "helm-6",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกมิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 21.7,
+    "mdef": 18.6,
+    "maxHP": 80
+   }
+  },
+  {
+   "id": "helm-7",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกอสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 28,
+    "mdef": 24,
+    "maxHP": 92
+   }
+  },
+  {
+   "id": "helm-8",
+   "family": "helm",
+   "slot": "head",
+   "name": "หมวกตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 35,
+    "mdef": 30,
+    "maxHP": 104
+   }
+  },
+  {
+   "id": "heavy-0",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 6,
+    "mdef": 2.5,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-1",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 10.8,
+    "mdef": 4.5,
+    "maxHP": 10,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-2",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 16.8,
+    "mdef": 7,
+    "maxHP": 20,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-3",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 28.8,
+    "mdef": 12,
+    "maxHP": 30,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-4",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักรูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 40.8,
+    "mdef": 17,
+    "maxHP": 40,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-5",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักคริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 57.6,
+    "mdef": 24,
+    "maxHP": 50,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-6",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักมิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 74.4,
+    "mdef": 31,
+    "maxHP": 60,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-7",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักอสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 96,
+    "mdef": 40,
+    "maxHP": 70,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "heavy-8",
+   "family": "heavy",
+   "slot": "body",
+   "name": "เกราะหนักตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 120,
+    "mdef": 50,
+    "maxHP": 80,
+    "mspd": -3
+   }
+  },
+  {
+   "id": "light-0",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบาฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 4,
+    "mdef": 3.5,
+    "eva": 1
+   }
+  },
+  {
+   "id": "light-1",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบาเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 7.2,
+    "mdef": 6.3,
+    "eva": 1.5
+   }
+  },
+  {
+   "id": "light-2",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบาเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 11.2,
+    "mdef": 9.8,
+    "eva": 2
+   }
+  },
+  {
+   "id": "light-3",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบาอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 19.2,
+    "mdef": 16.8,
+    "eva": 2.5
+   }
+  },
+  {
+   "id": "light-4",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบารูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 27.2,
+    "mdef": 23.8,
+    "eva": 3
+   }
+  },
+  {
+   "id": "light-5",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบาคริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 38.4,
+    "mdef": 33.6,
+    "eva": 3.5
+   }
+  },
+  {
+   "id": "light-6",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบามิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 49.6,
+    "mdef": 43.4,
+    "eva": 4
+   }
+  },
+  {
+   "id": "light-7",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบาอสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 64,
+    "mdef": 56,
+    "eva": 4.5
+   }
+  },
+  {
+   "id": "light-8",
+   "family": "light",
+   "slot": "body",
+   "name": "เกราะเบาตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 80,
+    "mdef": 70,
+    "eva": 5
+   }
+  },
+  {
+   "id": "robe-0",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 2.3,
+    "mdef": 6.5
+   }
+  },
+  {
+   "id": "robe-1",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 4.1,
+    "mdef": 11.7,
+    "maxMP": 10,
+    "cspd": 1
+   }
+  },
+  {
+   "id": "robe-2",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 6.3,
+    "mdef": 18.2,
+    "maxMP": 20,
+    "cspd": 2
+   }
+  },
+  {
+   "id": "robe-3",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 10.8,
+    "mdef": 31.2,
+    "maxMP": 30,
+    "cspd": 3
+   }
+  },
+  {
+   "id": "robe-4",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทรูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 15.3,
+    "mdef": 44.2,
+    "maxMP": 40,
+    "cspd": 4
+   }
+  },
+  {
+   "id": "robe-5",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทคริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 21.6,
+    "mdef": 62.4,
+    "maxMP": 50,
+    "cspd": 5
+   }
+  },
+  {
+   "id": "robe-6",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทมิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 27.9,
+    "mdef": 80.6,
+    "maxMP": 60,
+    "cspd": 6
+   }
+  },
+  {
+   "id": "robe-7",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทอสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 36,
+    "mdef": 104,
+    "maxMP": 70,
+    "cspd": 7
+   }
+  },
+  {
+   "id": "robe-8",
+   "family": "robe",
+   "slot": "body",
+   "name": "เสื้อคลุมเวทตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 45,
+    "mdef": 130,
+    "maxMP": 80,
+    "cspd": 8
+   }
+  },
+  {
+   "id": "greaves-0",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 2.5,
+    "mdef": 1.5
+   }
+  },
+  {
+   "id": "greaves-1",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 4.5,
+    "mdef": 2.7,
+    "maxHP": 6,
+    "maxSTM": 5
+   }
+  },
+  {
+   "id": "greaves-2",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 7,
+    "mdef": 4.2,
+    "maxHP": 12,
+    "maxSTM": 10
+   }
+  },
+  {
+   "id": "greaves-3",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 12,
+    "mdef": 7.2,
+    "maxHP": 18,
+    "maxSTM": 15
+   }
+  },
+  {
+   "id": "greaves-4",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะรูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 17,
+    "mdef": 10.2,
+    "maxHP": 24,
+    "maxSTM": 20
+   }
+  },
+  {
+   "id": "greaves-5",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะคริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 24,
+    "mdef": 14.4,
+    "maxHP": 30,
+    "maxSTM": 25
+   }
+  },
+  {
+   "id": "greaves-6",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะมิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 31,
+    "mdef": 18.6,
+    "maxHP": 36,
+    "maxSTM": 30
+   }
+  },
+  {
+   "id": "greaves-7",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะอสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 40,
+    "mdef": 24,
+    "maxHP": 42,
+    "maxSTM": 35
+   }
+  },
+  {
+   "id": "greaves-8",
+   "family": "greaves",
+   "slot": "legs",
+   "name": "กางเกงเกราะตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 50,
+    "mdef": 30,
+    "maxHP": 48,
+    "maxSTM": 40
+   }
+  },
+  {
+   "id": "gloves-0",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 1,
+    "acc": 1
+   }
+  },
+  {
+   "id": "gloves-1",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 1,
+    "acc": 1.5,
+    "aspd": 1
+   }
+  },
+  {
+   "id": "gloves-2",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 2,
+    "acc": 2,
+    "aspd": 2
+   }
+  },
+  {
+   "id": "gloves-3",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมืออัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 3,
+    "acc": 2.5,
+    "aspd": 3
+   }
+  },
+  {
+   "id": "gloves-4",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือรูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 5,
+    "acc": 3,
+    "aspd": 4
+   }
+  },
+  {
+   "id": "gloves-5",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือคริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 7,
+    "acc": 3.5,
+    "aspd": 5
+   }
+  },
+  {
+   "id": "gloves-6",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือมิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 9,
+    "acc": 4,
+    "aspd": 6
+   }
+  },
+  {
+   "id": "gloves-7",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมืออสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 12,
+    "acc": 4.5,
+    "aspd": 7
+   }
+  },
+  {
+   "id": "gloves-8",
+   "family": "gloves",
+   "slot": "gloves",
+   "name": "ถุงมือตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "patk": 14,
+    "acc": 5,
+    "aspd": 8
+   }
+  },
+  {
+   "id": "boots-0",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้าฝึกหัด",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 1.3,
+    "mspd": 2
+   }
+  },
+  {
+   "id": "boots-1",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้าเหล็ก",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 2.3,
+    "mspd": 3,
+    "eva": 0.5
+   }
+  },
+  {
+   "id": "boots-2",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้าเหล็กกล้า",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 3.5,
+    "mspd": 4,
+    "eva": 1
+   }
+  },
+  {
+   "id": "boots-3",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้าอัศวิน",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 6,
+    "mspd": 5,
+    "eva": 1.5
+   }
+  },
+  {
+   "id": "boots-4",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้ารูน",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 8.5,
+    "mspd": 6,
+    "eva": 2
+   }
+  },
+  {
+   "id": "boots-5",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้าคริสตัล",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 12,
+    "mspd": 7,
+    "eva": 2.5
+   }
+  },
+  {
+   "id": "boots-6",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้ามิธริล",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 15.5,
+    "mspd": 8,
+    "eva": 3
+   }
+  },
+  {
+   "id": "boots-7",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้าอสูร",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 20,
+    "mspd": 9,
+    "eva": 3.5
+   }
+  },
+  {
+   "id": "boots-8",
+   "family": "boots",
+   "slot": "boots",
+   "name": "รองเท้าตำนาน",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pdef": 25,
+    "mspd": 10,
+    "eva": 4
+   }
+  },
+  {
+   "id": "fury-0",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 1",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 1,
+    "cdmg": 5
+   }
+  },
+  {
+   "id": "fury-1",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 2",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 1.8,
+    "cdmg": 10
+   }
+  },
+  {
+   "id": "fury-2",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 3",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 2.5,
+    "cdmg": 15
+   }
+  },
+  {
+   "id": "fury-3",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 4",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 3.3,
+    "cdmg": 20
+   }
+  },
+  {
+   "id": "fury-4",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 5",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 4,
+    "cdmg": 25
+   }
+  },
+  {
+   "id": "fury-5",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 6",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 4.8,
+    "cdmg": 30
+   }
+  },
+  {
+   "id": "fury-6",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 7",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 5.5,
+    "cdmg": 35
+   }
+  },
+  {
+   "id": "fury-7",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 8",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 6.3,
+    "cdmg": 40
+   }
+  },
+  {
+   "id": "fury-8",
+   "family": "fury",
+   "slot": "ring",
+   "name": "แหวนพิโรธ ระดับ 9",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "crit": 7,
+    "cdmg": 45
+   }
+  },
+  {
+   "id": "blood-0",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 1",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 1
+   }
+  },
+  {
+   "id": "blood-1",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 2",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 1.5,
+    "maxHP": 10
+   }
+  },
+  {
+   "id": "blood-2",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 3",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 2,
+    "maxHP": 20
+   }
+  },
+  {
+   "id": "blood-3",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 4",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 2.5,
+    "maxHP": 30
+   }
+  },
+  {
+   "id": "blood-4",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 5",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 3,
+    "maxHP": 40
+   }
+  },
+  {
+   "id": "blood-5",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 6",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 3.5,
+    "maxHP": 50
+   }
+  },
+  {
+   "id": "blood-6",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 7",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 4,
+    "maxHP": 60
+   }
+  },
+  {
+   "id": "blood-7",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 8",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 4.5,
+    "maxHP": 70
+   }
+  },
+  {
+   "id": "blood-8",
+   "family": "blood",
+   "slot": "ring",
+   "name": "แหวนโลหิต ระดับ 9",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ls": 5,
+    "maxHP": 80
+   }
+  },
+  {
+   "id": "pierce-0",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 1",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 2
+   }
+  },
+  {
+   "id": "pierce-1",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 2",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 4,
+    "acc": 1
+   }
+  },
+  {
+   "id": "pierce-2",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 3",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 6,
+    "acc": 2
+   }
+  },
+  {
+   "id": "pierce-3",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 4",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 8,
+    "acc": 3
+   }
+  },
+  {
+   "id": "pierce-4",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 5",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 10,
+    "acc": 4
+   }
+  },
+  {
+   "id": "pierce-5",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 6",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 12,
+    "acc": 5
+   }
+  },
+  {
+   "id": "pierce-6",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 7",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 14,
+    "acc": 6
+   }
+  },
+  {
+   "id": "pierce-7",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 8",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 16,
+    "acc": 7
+   }
+  },
+  {
+   "id": "pierce-8",
+   "family": "pierce",
+   "slot": "ring",
+   "name": "แหวนเจาะเกราะ ระดับ 9",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "pen": 18,
+    "acc": 8
+   }
+  },
+  {
+   "id": "sage-0",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 1",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 2,
+    "maxMP": 10
+   }
+  },
+  {
+   "id": "sage-1",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 2",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 4,
+    "maxMP": 20
+   }
+  },
+  {
+   "id": "sage-2",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 3",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 6,
+    "maxMP": 30,
+    "TEC": 1
+   }
+  },
+  {
+   "id": "sage-3",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 4",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 8,
+    "maxMP": 40,
+    "TEC": 1
+   }
+  },
+  {
+   "id": "sage-4",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 5",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 10,
+    "maxMP": 50,
+    "TEC": 2
+   }
+  },
+  {
+   "id": "sage-5",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 6",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 12,
+    "maxMP": 60,
+    "TEC": 2
+   }
+  },
+  {
+   "id": "sage-6",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 7",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 14,
+    "maxMP": 70,
+    "TEC": 3
+   }
+  },
+  {
+   "id": "sage-7",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 8",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 16,
+    "maxMP": 80,
+    "TEC": 3
+   }
+  },
+  {
+   "id": "sage-8",
+   "family": "sage",
+   "slot": "neck",
+   "name": "สร้อยปราชญ์ ระดับ 9",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "cdr": 18,
+    "maxMP": 90,
+    "TEC": 4
+   }
+  },
+  {
+   "id": "ward-0",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 1",
+   "tier": 1,
+   "minLevel": 1,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 2,
+    "er_fire": 3,
+    "er_water": 3,
+    "er_earth": 3,
+    "er_wind": 3,
+    "er_light": 3,
+    "er_dark": 3
+   }
+  },
+  {
+   "id": "ward-1",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 2",
+   "tier": 2,
+   "minLevel": 5,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 4,
+    "er_fire": 5,
+    "er_water": 5,
+    "er_earth": 5,
+    "er_wind": 5,
+    "er_light": 5,
+    "er_dark": 5
+   }
+  },
+  {
+   "id": "ward-2",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 3",
+   "tier": 3,
+   "minLevel": 10,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 6,
+    "er_fire": 7,
+    "er_water": 7,
+    "er_earth": 7,
+    "er_wind": 7,
+    "er_light": 7,
+    "er_dark": 7
+   }
+  },
+  {
+   "id": "ward-3",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 4",
+   "tier": 4,
+   "minLevel": 20,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 8,
+    "er_fire": 9,
+    "er_water": 9,
+    "er_earth": 9,
+    "er_wind": 9,
+    "er_light": 9,
+    "er_dark": 9
+   }
+  },
+  {
+   "id": "ward-4",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 5",
+   "tier": 5,
+   "minLevel": 30,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 10,
+    "er_fire": 11,
+    "er_water": 11,
+    "er_earth": 11,
+    "er_wind": 11,
+    "er_light": 11,
+    "er_dark": 11
+   }
+  },
+  {
+   "id": "ward-5",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 6",
+   "tier": 6,
+   "minLevel": 45,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 12,
+    "er_fire": 13,
+    "er_water": 13,
+    "er_earth": 13,
+    "er_wind": 13,
+    "er_light": 13,
+    "er_dark": 13
+   }
+  },
+  {
+   "id": "ward-6",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 7",
+   "tier": 7,
+   "minLevel": 60,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 14,
+    "er_fire": 15,
+    "er_water": 15,
+    "er_earth": 15,
+    "er_wind": 15,
+    "er_light": 15,
+    "er_dark": 15
+   }
+  },
+  {
+   "id": "ward-7",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 8",
+   "tier": 8,
+   "minLevel": 80,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 16,
+    "er_fire": 17,
+    "er_water": 17,
+    "er_earth": 17,
+    "er_wind": 17,
+    "er_light": 17,
+    "er_dark": 17
+   }
+  },
+  {
+   "id": "ward-8",
+   "family": "ward",
+   "slot": "neck",
+   "name": "เครื่องรางหกธาตุ ระดับ 9",
+   "tier": 9,
+   "minLevel": 100,
+   "hands": 1,
+   "element": "none",
+   "stats": {
+    "ccres": 18,
+    "er_fire": 19,
+    "er_water": 19,
+    "er_earth": 19,
+    "er_wind": 19,
+    "er_light": 19,
+    "er_dark": 19
+   }
+  }
+ ],
+ "enhanceKeys": [
+  "patk",
+  "matk",
+  "pdef",
+  "mdef",
+  "maxHP",
+  "maxMP"
+ ],
+ "skillRarity": [
+  "ธรรมดา",
+  "ธรรมดา",
+  "ธรรมดา",
+  "หายาก",
+  "ตำนาน",
+  "ตำนาน"
+ ],
+ "magicFamilies": [
+  "staff",
+  "book"
+ ],
+ "monsters": [
+  {
+   "id": "base",
+   "name": "มอนมาตรฐาน",
+   "element": "none",
+   "eva": 0,
+   "acc": 0,
+   "mult": {
+    "Hp": 1,
+    "Atk": 1,
+    "Def": 1,
+    "Mdef": 1
+   }
+  },
+  {
+   "id": "slime",
+   "name": "สไลม์",
+   "element": "water",
+   "eva": 0,
+   "acc": 0,
+   "mult": {
+    "Hp": 1.1,
+    "Atk": 0.85,
+    "Def": 0.7,
+    "Mdef": 1.3
+   }
+  },
+  {
+   "id": "goblin",
+   "name": "ก็อบลิน",
+   "element": "none",
+   "eva": 8,
+   "acc": 5,
+   "mult": {
+    "Hp": 0.85,
+    "Atk": 1.15,
+    "Def": 0.9,
+    "Mdef": 0.8
+   }
+  }
+ ],
+ "referenceBuilds": [
+  {
+   "preset": "phys",
+   "name": "กายภาพ",
+   "gearFamilies": [
+    "sword",
+    "helm",
+    "heavy",
+    "greaves",
+    "gloves",
+    "boots",
+    "fury"
+   ]
+  },
+  {
+   "preset": "magic",
+   "name": "เวท",
+   "gearFamilies": [
+    "staff",
+    "helm",
+    "robe",
+    "greaves",
+    "boots",
+    "sage"
+   ]
+  },
+  {
+   "preset": "tank",
+   "name": "แทงก์",
+   "gearFamilies": [
+    "spear",
+    "shield",
+    "helm",
+    "heavy",
+    "greaves",
+    "boots",
+    "blood"
+   ]
+  }
+ ],
+ "aiLevels": [
+  {
+   "n": "มือใหม่",
+   "react": 0.5,
+   "def": 0.1,
+   "parry": 0,
+   "err": 0.18,
+   "punish": 0.1,
+   "smart": 0
+  },
+  {
+   "n": "ทั่วไป",
+   "react": 0.32,
+   "def": 0.4,
+   "parry": 0.1,
+   "err": 0.1,
+   "punish": 0.45,
+   "smart": 0.5
+  },
+  {
+   "n": "เก่ง",
+   "react": 0.22,
+   "def": 0.62,
+   "parry": 0.3,
+   "err": 0.065,
+   "punish": 0.7,
+   "smart": 0.75
+  },
+  {
+   "n": "โปร",
+   "react": 0.14,
+   "def": 0.85,
+   "parry": 0.6,
+   "err": 0.04,
+   "punish": 0.95,
+   "smart": 1
+  }
+ ]
+}
